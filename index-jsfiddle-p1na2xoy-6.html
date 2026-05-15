@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Phase Boss Battle Portfolio</title>
+
+  <style>
+    /* CSS Theme: Retro Arcade / Dark Boss Fight Vibe */
+:root {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --accent-color: #ff4d4d; /* Glowing Red accent */
+    --accent-hover: #ff1a1a;
+    --box-bg: #1e1e1e;
+    --border-glow: rgba(255, 77, 77, 0.3);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #000;
+    border-bottom: 3px solid var(--accent-color);
+    text-align: center;
+    padding: 2.5rem 1rem;
+}
+
+h1 {
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 0 15px var(--accent-color);
+}
+
+main {
+    max-width: 850px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+h2 {
+    color: var(--accent-color);
+    border-bottom: 2px solid #333;
+    padding-bottom: 0.5rem;
+    font-family: 'Courier New', Courier, monospace;
+    margin-top: 3rem;
+    text-transform: uppercase;
+}
+
+h3 {
+    margin-top: 0;
+    color: #fff;
+}
+
+p {
+    margin-bottom: 1.5rem;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #fff;
+    text-shadow: 0 0 8px var(--accent-color);
+}
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+    background-color: #000;
+    padding: 15px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 0 25px var(--border-glow);
+}
+
+.github-link {
+    display: block;
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    padding: 1.2rem;
+    background-color: var(--box-bg);
+    border: 1px solid #333;
+    border-radius: 5px;
+}
+
+.screenshot-box {
+    background-color: #000;
+    border: 2px solid #444;
+    padding: 10px;
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.screenshot-box img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+ul {
+    list-style-type: square;
+    background-color: var(--box-bg);
+    padding: 2rem 2rem 2rem 3.5rem;
+    border-radius: 5px;
+    border-left: 5px solid var(--accent-color);
+}
+
+li {
+    margin-bottom: 0.8rem;
+}
+
+.learning-block {
+    background-color: var(--box-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border: 1px solid #2a2a2a;
+}
+
+code {
+    background-color: #000;
+    color: var(--accent-color);
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: 'Courier New', Courier, monospace;
+}
+  </style>
+
+  
+</head>
+<body>
+  <link rel="stylesheet" href="style.css">
+
+    <header>
+        <h1>Multi-Phase Boss Battle</h1>
+    </header>
+
+    <main>
+        <div class="game-container">
+            <iframe src="https://editor.p5js.org/evan.valle/full/Lsx_vJXZ7"> </iframe>
+        </div>
+
+        <div class="github-link">
+            <a href="https://github.com/MCST-CIS/spring-dev-project-team" target="_blank">🎮 View the Source Code on GitHub</a>
+        </div>
+
+        <section>
+            <h2>Description:</h2>
+            <p>
+                The purpose of this project was to create a fun, multi-genre boss fight. We wanted to challenge ourselves by combining different games that we enjoy. We built this game because we love classic, boss battles and wanted to program a game where we could challenge players while keeping the intensity high.
+            </p>
+        </section>
+
+        <section>
+            <h2>Instructions:</h2>
+            <ul>
+                <li><strong>Movement:</strong> Use the <code>W</code> <code>A</code> <code>S</code> <code>D</code> keys or the <code>Arrow Keys</code> to move your character.</li>
+                <li><strong>Aiming/Shooting:</strong> In shooter phases, your character fires automatically. Focus on maneuvering to line up shots!</li>
+                <li><strong>Dodging:</strong> During the survival phase, stay inside the white box and avoid the red bone projectiles and laser warnings.</li>
+                <li><strong>The Final Strike:</strong> When the boss becomes exhausted, press the <code>SPACEBAR</code> or <code>CLICK</code> to deliver the final blow.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Learning Goal:</h2>
+            
+            <div class="learning-block">
+                <h3>1. A Method with a Parameter (Called Multiple Times)</h3>
+                <div class="screenshot-box">
+                    <img src="shake.png" alt="Screenshot of the shake(amount) method">
+                </div>
+                <p>
+                    <strong>The <code>shake(amount)</code> method:</strong> This method takes a single parameter (<code>amount</code>) and stores that value in a class property. The main rendering loop constantly checks this property to offset the canvas coordinates, simulating a screen shake effect, before gradually reducing the amount back to zero. This was incredibly useful to create because it encapsulated the complex canvas translation math into one clean, reusable command. I was able to call this multiple times throughout the program—like when deflecting objects, destroying enemies, or transitioning phases—without rewriting the heavy math every time.
+                </p>
+            </div>
+
+            <div class="learning-block">
+                <h3>2. A Method that Returns a Value</h3>
+                <div class="screenshot-box">
+                    <img src="hitsplayermethod.png" alt="Screenshot of the hits(player) method">
+                </div>
+                <p>
+                    <strong>The <code>hits(player)</code> method:</strong> This method stores the mathematical instructions required to check for a physical collision. It takes the player object as an argument, calculates the distance between the projectile and the player using the Pythagorean theorem, and evaluates if their hitboxes are overlapping. It then returns a boolean value (<code>true</code> if they collided, <code>false</code> if they missed). This was useful because it allowed the main game loop to ask a simple Yes/No question to trigger a Game Over, keeping the complex collision logic hidden safely inside the object where it belongs.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>LLM Assistance:</h2>
+            <p>
+                 The utilization of an LLM greatly accelerated the addition of cross-play on mobile and desktops
+It was also attributed to the few bug errors we have encountered, and it also helped us with almost the entirety of the Minesweeper section. The LLM generally helped us organize our project and create, in my opinion, the biggest memory section (there are only 5 minesweeper maps).
+
+
+  <script>
+    
+  </script>
+</body>
+</html>
